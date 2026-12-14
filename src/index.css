@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --gh-amber: #f0a30a;
+    --gh-red: #d6283c;
+    --gh-teal: #0e7c86;
+    --gh-bg: #f3f4f6;
+    --gh-surface: #ffffff;
+    --gh-text: #111827;
+    --gh-muted: #4b5563;
+  }
+
+  .dark {
+    --gh-bg: #0c1017;
+    --gh-surface: #141a24;
+    --gh-text: #f3f4f6;
+    --gh-muted: #9ca3af;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--gh-bg);
+    color: var(--gh-text);
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid #f0a30a;
+    outline-offset: 2px;
+  }
+}
+
+@keyframes ecgTrace {
+  0% {
+    stroke-dashoffset: 1400;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.18);
+    opacity: 0;
+  }
+}
+
+.animate-ecg {
+  stroke-dasharray: 1400;
+  animation: ecgTrace 7s linear infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulseRing 2.2s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ecg,
+  .animate-pulse-ring {
+    animation: none;
+  }
+}
